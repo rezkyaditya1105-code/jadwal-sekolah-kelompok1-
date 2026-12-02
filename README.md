@@ -15,8 +15,11 @@ Website ini dirancang untuk memudahkan pihak sekolah, guru, dan siswa dalam meli
 - **Kelompok:** 1 (KIK)
 - **Mata Pelajaran / Praktikum:** Kejuruan / KIK
 - **Anggota:**
-  1. Rezky Aditya (Pengembang & Desain Tampilan)
-  2. *(Nama Anggota Lain jika ada)*
+  1. Aulia Putri Andita (Ketua Kelompok)
+  2. Arka Nada Bramantio (Analisis Logika dan Perancang Alur)
+  3. Rezky Aditya (Pengembang & Desain Tampilan)
+  4. Rafael Wiji Andika (Desainer UI/UX)
+  5. Alisa Naurah Agatha (Pemasaran Produk)
 
 ---
 
