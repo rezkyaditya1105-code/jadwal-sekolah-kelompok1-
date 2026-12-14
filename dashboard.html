@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Sekolah & Status Lab (Ruang 1.1.1 - 3.3.12)</title>
+  <script>
+    document.documentElement.classList.add('auth-pending');
+    window.setTimeout(() => {
+      if (document.documentElement.classList.contains('auth-pending')) {
+        window.location.replace('index.html?error=auth-check');
+      }
+    }, 12000);
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+
+  <aside class="app-sidebar" id="appSidebar">
+    <a class="sidebar-brand" href="#overview" aria-label="Sistem Jadwal Sekolah, ke ringkasan">
+      <span class="sidebar-brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+      </span>
+      <span class="sidebar-brand-text">
+        <strong>Jadwal Sekolah</strong>
+        <small>SMKS Teknologi Saranjana</small>
+      </span>
+    </a>
+
+    <p class="sidebar-section-label">MENU UTAMA</p>
+    <nav class="sidebar-nav" aria-label="Navigasi utama">
+      <a class="sidebar-link active" href="#overview" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+        <span>Ringkasan</span>
+      </a>
+      <a class="sidebar-link" href="#occupancy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M8 9v.01M8 12v.01M8 15v.01M8 18v.01"></path></svg>
+        <span>Ruang Terisi</span>
+      </a>
+      <a class="sidebar-link" href="#schedule">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 17h2"></path></svg>
+        <span>Jadwal Ruangan</span>
+      </a>
+      <a class="sidebar-link" href="about.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21v-2a7 7 0 0 1 14 0v2"></path></svg>
+        <span>About Us</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="sidebar-status-dot"></span>
+      <span>Sistem monitoring aktif</span>
+      <button class="sidebar-logout" type="button" data-auth-logout>Keluar</button>
+    </div>
+  </aside>
+  <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Tutup menu navigasi"></button>
+
+  <!-- Header Banner -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-section">
+        <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Buka menu navigasi" aria-controls="appSidebar" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand-icon">
+          <!-- Calendar / School SVG Icon -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <circle cx="8" cy="14" r="1"></circle>
+            <circle cx="12" cy="14" r="1"></circle>
+            <circle cx="16" cy="14" r="1"></circle>
+            <circle cx="8" cy="18" r="1"></circle>
+            <circle cx="12" cy="18" r="1"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Sistem Jadwal Sekolah & Monitoring Lab</h1>
+          <p>SMKS TEKNOLOGI SARANJANA</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap">
+          <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+          <span id="themeToggleLabel">Mode Gelap</span>
+        </button>
+        <div class="clock-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="liveClock">Memuat waktu...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-wrapper">
+    <section id="bookingNotice" class="booking-notice" aria-live="polite" hidden>
+      <h2 class="booking-notice-title">Booking disetujui</h2>
+      <div id="approvedBookingNotifications"></div>
+    </section>
+
+    <section id="adminBookingPanel" class="admin-booking-panel" aria-labelledby="adminBookingTitle" hidden>
+      <div class="admin-booking-header">
+        <div>
+          <p>KHUSUS ADMIN</p>
+          <h2 id="adminBookingTitle">Permintaan Booking Lab</h2>
+        </div>
+        <span id="pendingBookingCount" class="pending-booking-count">0 menunggu</span>
+      </div>
+      <p id="adminBookingEmpty" class="admin-booking-empty">Belum ada permintaan booking.</p>
+      <div id="pendingBookingList" class="pending-booking-list"></div>
+    </section>
+
+    <!-- Summary Stats Counter Cards -->
+    <section class="stats-grid" id="overview" aria-label="Ringkasan status ruangan">
+      <div class="stat-card total">
+        <div class="stat-info">
+          <p>Total Ruangan / Lab</p>
+          <h3 id="countTotal">108 Ruang</h3>
+        </div>
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card ditempati">
+        <div class="stat-info">
+          <p>Status: Ditempati (KBM)</p>
+          <h3 id="countDitempati" style="color: #b91c1c;">0 Sesi</h3>
+        </div>
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card dibooking">
+        <div class="stat-info">
+          <p>Status: Booking / Menunggu Persetujuan</p>
+          <h3 id="countDibooking" style="color: #b45309;">0 Sesi</h3>
+        </div>
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card kosong">
+        <div class="stat-info">
+          <p>Status: Ruang Kosong</p>
+          <h3 id="countKosong" style="color: #047857;">0 Sesi</h3>
+        </div>
+        <div class="stat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ringkasan ruang yang sedang ditempati berdasarkan waktu saat ini -->
+    <section class="live-occupancy-panel" id="occupancy" aria-live="polite">
+      <div class="live-occupancy-header">
+        <div>
+          <h2>Ruang &amp; Kelas yang Sedang Menempati</h2>
+          <p id="currentScheduleDate">Memuat tanggal...</p>
+        </div>
+        <div class="live-occupancy-time">
+          <span id="currentScheduleTime">--:--:--</span>
+          <span id="currentScheduleSession">Memeriksa jadwal...</span>
+        </div>
+      </div>
+      <div class="live-occupancy-list" id="currentOccupancyList">
+        <p class="occupancy-empty">Memuat data ruang...</p>
+      </div>
+    </section>
+
+    <!-- Filter & Control Panel -->
+    <section class="control-panel" id="schedule">
+      <!-- Day Switcher Tabs -->
+      <div class="days-tabs" id="dayTabs">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div class="filters-row">
+        <div class="filters-group">
+          <!-- Filter Gedung -->
+          <select id="filterGedung" class="filter-select">
+            <option value="all">Semua Gedung (1 - 3)</option>
+            <option value="1">Gedung 1 (Lab Software & Jaringan)</option>
+            <option value="2">Gedung 2 (Lab Multimedia & IoT)</option>
+            <option value="3">Gedung 3 (Ruang Teori & Riset)</option>
+          </select>
+
+          <!-- Filter Lantai -->
+          <select id="filterLantai" class="filter-select">
+            <option value="all">Semua Lantai (1 - 3)</option>
+            <option value="1">Lantai 1</option>
+            <option value="2">Lantai 2</option>
+            <option value="3">Lantai 3</option>
+          </select>
+
+          <!-- Filter berdasarkan kelas yang menggunakan ruangan -->
+          <select id="filterKelas" class="filter-select" aria-label="Filter berdasarkan kelas">
+            <option value="all">Semua Kelas</option>
+          </select>
+
+        </div>
+
+        <!-- Search Input -->
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchQuery" placeholder="Cari No Ruang (1.1.1 - 3.3.12), Guru, Kelas, Mapel...">
+        </div>
+
+        <!-- Status Legend -->
+        <div class="legend-group">
+          <div class="legend-item">
+            <span class="legend-dot ditempati"></span>
+            <span>Ditempati (KBM)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot dibooking"></span>
+            <span>Dibooking</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot menunggu"></span>
+            <span>Menunggu persetujuan admin</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot kosong"></span>
+            <span>Kosong</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot upcoming-status"></span>
+            <span>Akan Ditempati (Sesi Berikutnya)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot upcoming"></span>
+            <span>Kelas Terpilih (Sesi Berikutnya)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horizontal Table Wrapper -->
+    <section class="table-wrapper">
+      <p class="table-scroll-hint">Geser tabel ke kiri atau kanan untuk melihat sesi lainnya</p>
+      <div class="table-scroll-container">
+        <table class="schedule-table">
+          <thead id="scheduleTableHeader">
+            <!-- Rendered by JS -->
+          </thead>
+          <tbody id="scheduleTableBody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination & Info Footer -->
+      <div class="table-footer">
+        <div id="showingRange">Memuat data ruangan...</div>
+        <div class="pagination-controls">
+          <button id="btnPrevPage" class="btn-page">← Sebelumnya</button>
+          <span id="pageInfo" style="font-weight: 600; font-size: 13px;">Halaman 1</span>
+          <button id="btnNextPage" class="btn-page">Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Copyright&copy;<span id="footerYear"></span> Kelompok 1</p>
+    <span>Aplikasi Sistem Jadwal Sekolah & Monitoring Lab</span>
+  </footer>
+
+  <!-- Detail & Booking Modal Popup -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalRoomTitle">Detail Ruangan</h3>
+        <button class="btn-close-modal" id="modalCloseBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-info-row">
+          <span class="modal-info-label">Waktu & Sesi:</span>
+          <span class="modal-info-value" id="modalDayTime">-</span>
+        </div>
+        <div class="modal-info-row">
+          <span class="modal-info-label">Status Ruangan:</span>
+          <span class="modal-info-value" id="modalStatus">-</span>
+        </div>
+        <div class="modal-info-row">
+          <span class="modal-info-label">Mata Pelajaran:</span>
+          <span class="modal-info-value" id="modalSubject">-</span>
+        </div>
+        <div class="modal-info-row">
+          <span class="modal-info-label">Guru Pengajar / PJ:</span>
+          <span class="modal-info-value" id="modalTeacher">-</span>
+        </div>
+        <div class="modal-info-row">
+          <span class="modal-info-label">Kelas Siswa:</span>
+          <span class="modal-info-value" id="modalClass">-</span>
+        </div>
+        <div class="modal-info-row">
+          <span class="modal-info-label">Keterangan / Keperluan:</span>
+          <span class="modal-info-value" id="modalPurpose">-</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal()">Tutup</button>
+        <button id="btnToggleBooking" class="btn-primary">Aksi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+  <script src="auth.js"></script>
+</body>
+
+</html>
